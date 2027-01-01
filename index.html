@@ -19,7 +19,7 @@
       color: #2c2118;
       min-height: 100vh;
       text-align: center;
-      padding: 20px 15px 35px 15px;
+      padding: 20px 12px 35px 12px;
     }
 
     .container {
@@ -51,16 +51,100 @@
       cursor: pointer;
     }
 
-    /* مرحله ۳: کارت دعوت */
-    .card-img {
+    /* مرحله ۳: کارت دعوت و عکس کنار هم */
+    .card-screen {
+      padding-top: 6vh;
+    }
+
+    .dual-card {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
       width: 100%;
-      max-width: 390px;
+      margin: 0 auto 14px auto;
+    }
+
+    .card-side {
+      width: 49%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #c9a45c;
+      background-color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+    }
+
+    .card-side-right {
+      margin-left: 2%;
+    }
+
+    .card-side-right img {
+      width: 100%;
       height: auto;
       display: block;
-      margin: 10px auto 20px auto;
-      border-radius: 14px;
+    }
+
+    .card-side-left {
+      position: relative;
+    }
+
+    .card-side-left img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+      display: block;
+    }
+
+    .zoom-hint {
+      font-size: 13px;
+      color: #8a7356;
+      margin-bottom: 18px;
+    }
+
+    /* پنجره بزرگنمایی عکس در گوشی */
+    .zoom-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 999;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .zoom-modal.open {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-modal img {
+      max-width: 96%;
+      max-height: 78vh;
+      border-radius: 10px;
       border: 2px solid #c9a45c;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .zoom-close {
+      padding: 10px 28px;
+      border-radius: 25px;
+      border: 1px solid #c9a45c;
+      background-color: #2c2118;
+      color: #f6e7c1;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      font-size: 15px;
+      cursor: pointer;
     }
 
     /* دکمه‌ها */
@@ -202,9 +286,17 @@
       <button type="button" class="btn" onclick="openCard()">برای مشاهده کلیک کنید</button>
     </div>
 
-    <!-- مرحله ۳: نمایش کارت دعوت -->
-    <div id="stepCard" class="screen">
-      <img src="Kart.jpeg" alt="کارت دعوت عروسی" class="card-img" />
+    <!-- مرحله ۳: نمایش کارت دعوت و عکس کنار هم -->
+    <div id="stepCard" class="screen card-screen">
+      <div class="dual-card">
+        <div class="card-side card-side-right" onclick="openZoom('Kart.jpeg')">
+          <img src="Kart.jpeg" alt="کارت دعوت عروسی" />
+        </div>
+        <div class="card-side card-side-left" onclick="openZoom('Partner.png')">
+          <img src="Partner.JPG" alt="عکس عروس و داماد" />
+        </div>
+      </div>
+      <p class="zoom-hint">برای بزرگنمایی، روی هر تصویر کلیک کنید</p>
       <button type="button" class="btn" onclick="openInfo()">مشاهده آدرس و مسیریابی</button>
     </div>
 
@@ -251,6 +343,12 @@
 
   </div>
 
+  <!-- پنجره بزرگنمایی -->
+  <div id="zoomModal" class="zoom-modal" onclick="closeZoom()">
+    <img id="zoomImg" src="" alt="نمای بزرگ" />
+    <button type="button" class="zoom-close" onclick="closeZoom()">بستن</button>
+  </div>
+
   <script>
     var bgMusic = document.getElementById('bgMusic');
 
@@ -264,13 +362,11 @@
     }
 
     function showOnly(id) {
-      var screens = ['stepBack', 'stepFront', 'stepCard', 'stepInfo'];
-      for (var i = 0; i < screens.length; i++) {
-        document.getElementById(screens[i]).className =
-          (screens[i] === 'stepBack' || screens[i] === 'stepFront')
-            ? 'screen envelope-screen'
-            : 'screen';
-      }
+      document.getElementById('stepBack').className = 'screen envelope-screen';
+      document.getElementById('stepFront').className = 'screen envelope-screen';
+      document.getElementById('stepCard').className = 'screen card-screen';
+      document.getElementById('stepInfo').className = 'screen';
+
       document.getElementById(id).className += ' active';
       window.scrollTo(0, 0);
     }
@@ -294,6 +390,15 @@
       showOnly('stepCard');
     }
 
+    function openZoom(imgSrc) {
+      document.getElementById('zoomImg').src = imgSrc;
+      document.getElementById('zoomModal').className = 'zoom-modal open';
+    }
+
+    function closeZoom() {
+      document.getElementById('zoomModal').className = 'zoom-modal';
+    }
+
     function showMap(type) {
       var box = document.getElementById('mapFrameBox');
       var iframes = {
@@ -314,7 +419,6 @@
       box.style.display = 'block';
     }
 
-    // تلاش برای پخش خودکار در لحظه ورود
     window.onload = function () {
       playMusic();
     };
