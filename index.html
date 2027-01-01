@@ -330,4 +330,435 @@
             <span class="map-icon bg-balad">ب</span>
             بلد
           </button>
+          <button type="button" id="btnNeshan" class="map-btn" onclick="showMap('neshan')">
+            <span class="map-icon bg-neshan">ن</span>
+            نشان
+          </button>
+          <button type="button" id="btnGoogle" class="map-btn" onclick="showMap('google')">
+            <span class="map-icon bg-google">G</span>
+            گوگل مپ
+          </button>
+        </div>
+
+        <div id="mapFrameBox" class="map-frame-box"></div>
+      </div>
+
+      <button type="button" class="btn btn-outline" onclick="backToCard()">بازگشت به کارت دعوت</button>
+    </div>
+
+  </div>
+
+  <!-- پنجره بزرگنمایی -->
+  <div id="zoomModal" class="zoom-modal" onclick="closeZoom()">
+    <img id="zoomImg" src="" alt="نمای بزرگ" />
+    <button type="button" class="zoom-close" onclick="closeZoom()">بستن</button>
+  </div>
+
+  <script>
+    var bgMusic = document.getElementById('bgMusic');
+
+    function playMusic() {
+      if (bgMusic && bgMusic.paused) {
+        var promise = bgMusic.play();
+        if (promise && promise.catch) {
+          promise.catch(function () {});
+        }
+      }
+    }
+
+    function showOnly(id) {
+      document.getElementById('stepBack').className = 'screen envelope-screen';
+      document.getElementById('stepFront').className = 'screen envelope-screen';
+      document.getElementById('stepCard').className = 'screen card-screen';
+      document.getElementById('stepInfo').className = 'screen';
+
+      document.getElementById(id).className += ' active';
+      window.scrollTo(0, 0);
+    }
+
+    function turnEnvelope() {
+      playMusic();
+      showOnly('stepFront');
+    }
+
+    function openCard() {
+      playMusic();
+      showOnly('stepCard');
+    }
+
+    function openInfo() {
+      playMusic();
+      showOnly('stepInfo');
+    }
+
+    function backToCard() {
+      showOnly('stepCard');
+    }
+
+    function openZoom(imgSrc) {
+      document.getElementById('zoomImg').src = imgSrc;
+      document.getElementById('zoomModal').className = 'zoom-modal open';
+    }
+
+    function closeZoom() {
+      document.getElementById('zoomModal').className = 'zoom-modal';
+    }
+
+    function showMap(type) {
+      var box = document.getElementById('mapFrameBox');
+      var iframes = {
+        balad: '<iframe src="https://balad.ir/embed?p=1Fuphx62TR57mb" title="مشاهده «تالار قصر آریا» روی نقشه بلد" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>',
+        neshan: '<iframe title="map-iframe" src="https://neshan.org/maps/iframe/places/a26501024de88c5cff9995db5953780a#c36.518-52.660-15z-0p/36.51756279879628/52.65462487301635" width="600" height="450" allowFullScreen loading="lazy"></iframe>',
+        google: '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3362.0399281762734!2d51.75463310000001!3d32.5784592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fbc466d278926b9%3A0xf098054b138f6c21!2z2KrYp9mE2KfYsSDZgti12LEg2KLYsduM2Kc!5e0!3m2!1sen!2suk!4v1798329090962!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+      };
+
+      document.getElementById('btnBalad').className = 'map-btn';
+      document.getElementById('btnNeshan').className = 'map-btn';
+      document.getElementById('btnGoogle').className = 'map-btn';
+
+      if (type === 'balad') document.getElementById('btnBalad').className = 'map-btn selected';
+      if (type === 'neshan') document.getElementById('btnNeshan').className = 'map-btn selected';
+      if (type === 'google') document.getElementById('btnGoogle').className = 'map-btn selected';
+
+      box.innerHTML = iframes[type];
+      box.style.display = 'block';
+    }
+
+    window.onload = function () {
+      playMusic();
+    };
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کارت دعوت عروسی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      background-color: #f8f4ee;
+      color: #2c2118;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px 12px 35px 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* مرحله ۱ و ۲: پاکت */
+    .envelope-screen {
+      padding-top: 12vh;
+    }
+
+    .envelope-img {
+      width: 88%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 0 auto 24px auto;
+      cursor: pointer;
+    }
+
+    /* مرحله ۳: کارت دعوت و عکس کنار هم */
+    .card-screen {
+      padding-top: 6vh;
+    }
+
+    .dual-card {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
+      width: 100%;
+      margin: 0 auto 14px auto;
+    }
+
+    .card-side {
+      width: 49%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #c9a45c;
+      background-color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+    }
+
+    .card-side-right {
+      margin-left: 2%;
+    }
+
+    .card-side-right img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .card-side-left {
+      position: relative;
+    }
+
+    .card-side-left img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+      display: block;
+    }
+
+    .zoom-hint {
+      font-size: 13px;
+      color: #8a7356;
+      margin-bottom: 18px;
+    }
+
+    /* پنجره بزرگنمایی عکس در گوشی */
+    .zoom-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.92);
+      z-index: 999;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .zoom-modal.open {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-modal img {
+      max-width: 96%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 2px solid #c9a45c;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .zoom-close {
+      padding: 10px 28px;
+      border-radius: 25px;
+      border: 1px solid #c9a45c;
+      background-color: #2c2118;
+      color: #f6e7c1;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* دکمه‌ها */
+    .btn {
+      display: inline-block;
+      width: 88%;
+      max-width: 320px;
+      padding: 14px 20px;
+      border-radius: 30px;
+      border: 1.5px solid #b58c3c;
+      background-color: #2c2118;
+      color: #f6e7c1;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: #2c2118;
+      margin-top: 14px;
+    }
+
+    .hint-text {
+      font-size: 15px;
+      color: #7a5c2e;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* مرحله ۴: آدرس، تشکر و نقشه */
+    .box {
+      background-color: #ffffff;
+      border: 1px solid #e2d5be;
+      border-radius: 14px;
+      padding: 18px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .box-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #8c6523;
+      margin-bottom: 10px;
+    }
+
+    .box-text {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #3d3026;
+    }
+
+    .address-text {
+      font-size: 15px;
+      line-height: 1.9;
+      font-weight: 600;
+      color: #221810;
+    }
+
+    .map-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    .map-btn {
+      width: 31%;
+      padding: 12px 6px;
+      border-radius: 12px;
+      border: 1.5px solid #d9c7a6;
+      background-color: #ffffff;
+      color: #2c2118;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .map-btn.selected {
+      background-color: #2c2118;
+      color: #f6e7c1;
+      border-color: #b58c3c;
+    }
+
+    .map-icon {
+      display: block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 8px;
+      margin: 0 auto 6px auto;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .bg-balad { background-color: #1e88e5; }
+    .bg-neshan { background-color: #2962ff; }
+    .bg-google { background-color: #34a853; }
+
+    .map-frame-box {
+      display: none;
+      width: 100%;
+      height: 280px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #c9a45c;
+      margin-bottom: 16px;
+      background-color: #eee;
+    }
+
+    .map-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- آهنگ پس‌زمینه بدون دکمه توقف -->
+  <audio id="bgMusic" src="Sina%20Shabankhani%20-%20Amdan.mp3" autoplay loop playsinline></audio>
+
+  <div class="container">
+
+    <!-- مرحله ۱: پشت پاکت -->
+    <div id="stepBack" class="screen envelope-screen active">
+      <img src="PoshtPakat.png" alt="پشت پاکت" class="envelope-img" onclick="turnEnvelope()" />
+      <p class="hint-text" onclick="turnEnvelope()">برای باز کردن روی پاکت کلیک کنید</p>
+    </div>
+
+    <!-- مرحله ۲: جلوی پاکت -->
+    <div id="stepFront" class="screen envelope-screen">
+      <img src="Pakat.png" alt="جلوی پاکت" class="envelope-img" onclick="openCard()" />
+      <button type="button" class="btn" onclick="openCard()">برای مشاهده کلیک کنید</button>
+    </div>
+
+    <!-- مرحله ۳: نمایش کارت دعوت و عکس کنار هم -->
+    <div id="stepCard" class="screen card-screen">
+      <div class="dual-card">
+        <div class="card-side card-side-right" onclick="openZoom('Kart.jpeg')">
+          <img src="Kart.jpeg" alt="کارت دعوت عروسی" />
+        </div>
+        <div class="card-side card-side-left" onclick="openZoom('Partner.JPG')">
+          <img src="Partner.JPG" alt="عکس عروس و داماد" />
+        </div>
+      </div>
+      <p class="zoom-hint">برای بزرگنمایی، روی هر تصویر کلیک کنید</p>
+      <button type="button" class="btn" onclick="openInfo()">مشاهده آدرس و مسیریابی</button>
+    </div>
+
+    <!-- مرحله ۴: تشکر، آدرس و نقشه -->
+    <div id="stepInfo" class="screen">
+      <div class="box">
+        <div class="box-title">سپاس از حضور گرم شما</div>
+        <p class="box-text">
+          مهمانان عزیز و گرانقدر، حضور پرمهر شما در آغاز فصل جدید زندگی ما،
+          زیباترین هدیه و مایه افتخار و دلگرمی ماست.
+          بی‌صبرانه منتظر دیدار شما در این شب به‌یادماندنی هستیم.
+        </p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">نشانی تالار</div>
+        <p class="address-text">
+          بابل، بعد از پل محمد حسن خان، کیلومتر 1 جاده قدیم بابل به آمل، تالار قصر آریا
+        </p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">مسیریابی روی نقشه</div>
+        <div class="map-buttons">
+          <button type="button" id="btnBalad" class="map-btn" onclick="showMap('balad')">
+            <span class="map-icon bg-balad">ب</span>
+            بلد
+          </button>
           <button type="button" id="btnNeshan" class="map-btn" onclick
