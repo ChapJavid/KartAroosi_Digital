@@ -92,6 +92,8 @@
     .card-side-left img {
       position: absolute;
       top: 0;
+      right: 0;
+      bottom: 0;
       left: 0;
       width: 100%;
       height: 100%;
@@ -114,7 +116,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(0, 0, 0, 0.9);
+      background-color: rgba(0, 0, 0, 0.92);
       z-index: 999;
       padding: 20px 14px;
       text-align: center;
@@ -130,6 +132,9 @@
     .zoom-modal img {
       max-width: 96%;
       max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       border-radius: 10px;
       border: 2px solid #c9a45c;
       display: block;
@@ -292,7 +297,7 @@
         <div class="card-side card-side-right" onclick="openZoom('Kart.jpeg')">
           <img src="Kart.jpeg" alt="کارت دعوت عروسی" />
         </div>
-        <div class="card-side card-side-left" onclick="openZoom('Partner.png')">
+        <div class="card-side card-side-left" onclick="openZoom('Partner.JPG')">
           <img src="Partner.JPG" alt="عکس عروس و داماد" />
         </div>
       </div>
@@ -325,103 +330,4 @@
             <span class="map-icon bg-balad">ب</span>
             بلد
           </button>
-          <button type="button" id="btnNeshan" class="map-btn" onclick="showMap('neshan')">
-            <span class="map-icon bg-neshan">ن</span>
-            نشان
-          </button>
-          <button type="button" id="btnGoogle" class="map-btn" onclick="showMap('google')">
-            <span class="map-icon bg-google">G</span>
-            گوگل مپ
-          </button>
-        </div>
-
-        <div id="mapFrameBox" class="map-frame-box"></div>
-      </div>
-
-      <button type="button" class="btn btn-outline" onclick="backToCard()">بازگشت به کارت دعوت</button>
-    </div>
-
-  </div>
-
-  <!-- پنجره بزرگنمایی -->
-  <div id="zoomModal" class="zoom-modal" onclick="closeZoom()">
-    <img id="zoomImg" src="" alt="نمای بزرگ" />
-    <button type="button" class="zoom-close" onclick="closeZoom()">بستن</button>
-  </div>
-
-  <script>
-    var bgMusic = document.getElementById('bgMusic');
-
-    function playMusic() {
-      if (bgMusic && bgMusic.paused) {
-        var promise = bgMusic.play();
-        if (promise && promise.catch) {
-          promise.catch(function () {});
-        }
-      }
-    }
-
-    function showOnly(id) {
-      document.getElementById('stepBack').className = 'screen envelope-screen';
-      document.getElementById('stepFront').className = 'screen envelope-screen';
-      document.getElementById('stepCard').className = 'screen card-screen';
-      document.getElementById('stepInfo').className = 'screen';
-
-      document.getElementById(id).className += ' active';
-      window.scrollTo(0, 0);
-    }
-
-    function turnEnvelope() {
-      playMusic();
-      showOnly('stepFront');
-    }
-
-    function openCard() {
-      playMusic();
-      showOnly('stepCard');
-    }
-
-    function openInfo() {
-      playMusic();
-      showOnly('stepInfo');
-    }
-
-    function backToCard() {
-      showOnly('stepCard');
-    }
-
-    function openZoom(imgSrc) {
-      document.getElementById('zoomImg').src = imgSrc;
-      document.getElementById('zoomModal').className = 'zoom-modal open';
-    }
-
-    function closeZoom() {
-      document.getElementById('zoomModal').className = 'zoom-modal';
-    }
-
-    function showMap(type) {
-      var box = document.getElementById('mapFrameBox');
-      var iframes = {
-        balad: '<iframe src="https://balad.ir/embed?p=1Fuphx62TR57mb" title="مشاهده «تالار قصر آریا» روی نقشه بلد" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>',
-        neshan: '<iframe title="map-iframe" src="https://neshan.org/maps/iframe/places/a26501024de88c5cff9995db5953780a#c36.518-52.660-15z-0p/36.51756279879628/52.65462487301635" width="600" height="450" allowFullScreen loading="lazy"></iframe>',
-        google: '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3362.0399281762734!2d51.75463310000001!3d32.5784592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fbc466d278926b9%3A0xf098054b138f6c21!2z2KrYp9mE2KfYsSDZgti12LEg2KLYsduM2Kc!5e0!3m2!1sen!2suk!4v1798329090962!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
-      };
-
-      document.getElementById('btnBalad').className = 'map-btn';
-      document.getElementById('btnNeshan').className = 'map-btn';
-      document.getElementById('btnGoogle').className = 'map-btn';
-
-      if (type === 'balad') document.getElementById('btnBalad').className = 'map-btn selected';
-      if (type === 'neshan') document.getElementById('btnNeshan').className = 'map-btn selected';
-      if (type === 'google') document.getElementById('btnGoogle').className = 'map-btn selected';
-
-      box.innerHTML = iframes[type];
-      box.style.display = 'block';
-    }
-
-    window.onload = function () {
-      playMusic();
-    };
-  </script>
-</body>
-</html>
+          <button type="button" id="btnNeshan" class="map-btn" onclick
